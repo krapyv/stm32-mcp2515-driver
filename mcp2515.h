@@ -105,6 +105,8 @@ static const uint8_t CANCTRL1 = 0x0F; // 0000 1111 = 2^3 + 2^2 + 2^1 + 2^0 = 8 +
 static const uint8_t CNF3 = 0x28;
 static const uint8_t CANINTE = 0x2B;
 static const uint8_t CANINTF = 0x2C;
+static const uint8_t TEC = 0x1C;
+static const uint8_t REC = 0x1D;
 static const uint8_t EFLG = 0x2D;
 static const uint8_t TXB0SIDH = 0x31;
 static const uint8_t TXB0SIDL = 0x32;

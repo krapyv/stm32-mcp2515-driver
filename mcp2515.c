@@ -3,7 +3,6 @@
 #include "mcp2515.h"
 #include "osal/osal_time.h"
 
-extern volatile uint8_t can_int_flag;
 extern volatile uint8_t can_bus_off;
 extern volatile uint8_t can_intf_stuck;
 

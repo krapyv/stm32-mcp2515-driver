@@ -19,23 +19,28 @@ void MCP2515_Register_Callback(mcp2515_irq_callback_t cb)
 // INT ISR
 void EXTI15_10_IRQHandler(void)
 {
+    // first of all, we need to know which exactly EXTI line caused the ISR to enter
+    // EXTI Line 14 corresponds with EXIT_PR bit 14 set to 1
+
+    uint32_t pr_reg = EXTI->PR;
+
+    if (pr_reg & (1UL << 14U))
+    {
+        // clear the bit 14 in EXTI_PR
+        EXTI->PR = (1UL << 14U); // write-1-to-clear
+    }
+    // EXTI Line 15 corresponds with EXIT_PR bit 15 set to 1
+    if (pr_reg & (1UL << 15U))
+    {
+        // clear the bit 15 in EXTI_PR
+        EXTI->PR = (1UL << 15U); // write-1-to-clear
+    }
     if (custom_irq_cb != NULL)
     {
-        custom_irq_cb();
+        custom_irq_cb(pr_reg);
     }
     else
     {
-        // first of all, we need to know which exactly EXTI line caused the ISR to enter
-        // EXTI Line 15 corresponds with EXIT_PR bit 15 set to 1
-
-        if (EXTI->PR & (1 << 15))
-        {
-            // clear the bit 15 in EXTI_PR
-            EXTI->PR = (1 << 15); // write-1-to-clear
-            // set the flag to 1
-            // INT line dropped to 0 and caused the interrupt
-            can_int_flag = 1;
-        }
 
         return;
     }

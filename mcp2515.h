@@ -78,7 +78,7 @@ typedef enum
 #define MCP_INTERRUPT_MODE MCP_INTERRUPTS_DISABLED
 #endif
 
-typedef void (*mcp2515_irq_callback_t)(void);
+typedef void (*mcp2515_irq_callback_t)(uint32_t pr_reg);
 
 // SPI instruction set
 
